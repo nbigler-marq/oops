@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Note From Natalie</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap');
+
+    :root {
+      --hot-pink:  #ff2d78;
+      --purple:    #c724f5;
+      --teal:      #00e5d4;
+      --yellow:    #ffe600;
+      --orange:    #ff7a00;
+      --blue:      #3b5bff;
+      --lime:      #7fff00;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #0d0020;
+      overflow-x: hidden;
+      font-family: 'Quicksand', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 60px;
+    }
+
+    /* ── Animated rainbow gradient background ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        #ff2d78 0%,
+        #c724f5 16%,
+        #3b5bff 32%,
+        #00e5d4 48%,
+        #7fff00 64%,
+        #ffe600 80%,
+        #ff7a00 100%
+      );
+      background-size: 400% 400%;
+      animation: bgshift 10s ease infinite;
+      opacity: 0.18;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    @keyframes bgshift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ── Glitter canvas ── */
+    #glitter-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ── Main card ── */
+    .card {
+      position: relative;
+      z-index: 10;
+      margin-top: 60px;
+      max-width: 680px;
+      width: 90%;
+      background: rgba(13, 0, 32, 0.82);
+      border-radius: 28px;
+      padding: 48px 44px 52px;
+      border: 4px solid transparent;
+      background-clip: padding-box;
+      box-shadow:
+        0 0 0 4px var(--hot-pink),
+        0 0 40px var(--purple),
+        0 0 80px rgba(199, 36, 245, 0.35),
+        inset 0 0 60px rgba(0,229,212,0.05);
+    }
+
+    /* rainbow shimmer border */
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 32px;
+      background: linear-gradient(90deg,
+        var(--hot-pink), var(--purple), var(--blue),
+        var(--teal), var(--lime), var(--yellow),
+        var(--orange), var(--hot-pink));
+      background-size: 300% 100%;
+      animation: border-spin 4s linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes border-spin {
+      0%   { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+
+    /* ── Header ── */
+    .top-emoji {
+      text-align: center;
+      font-size: 3.2rem;
+      margin-bottom: 10px;
+      animation: bounce 1.6s ease-in-out infinite;
+      display: block;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+
+    h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(1.9rem, 5vw, 2.7rem);
+      text-align: center;
+      letter-spacing: 1px;
+      line-height: 1.15;
+      margin-bottom: 28px;
+      background: linear-gradient(90deg,
+        var(--yellow) 0%,
+        var(--hot-pink) 30%,
+        var(--purple) 60%,
+        var(--teal) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: rainbow-text 4s linear infinite;
+    }
+
+    @keyframes rainbow-text {
+      0%   { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    /* ── Divider ── */
+    .divider {
+      text-align: center;
+      font-size: 1.4rem;
+      letter-spacing: 6px;
+      margin-bottom: 24px;
+      opacity: 0.85;
+    }
+
+    /* ── Body text ── */
+    .message {
+      color: #f0e8ff;
+      font-size: clamp(1rem, 2.4vw, 1.15rem);
+      line-height: 1.85;
+      text-align: center;
+    }
+
+    .message em {
+      font-style: normal;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .message strong {
+      color: var(--yellow);
+    }
+
+    /* ── Highlight box ── */
+    .highlight-box {
+      margin: 28px auto 0;
+      padding: 18px 24px;
+      border-radius: 16px;
+      background: linear-gradient(135deg,
+        rgba(255, 45, 120, 0.18) 0%,
+        rgba(199, 36, 245, 0.18) 100%);
+      border: 2px solid var(--hot-pink);
+      color: #ffe6ff;
+      font-size: clamp(0.92rem, 2.2vw, 1.05rem);
+      line-height: 1.75;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(255,45,120,0.2);
+    }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: 36px;
+      text-align: center;
+      color: var(--purple);
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+    }
+
+    .footer span {
+      animation: rainbow-text 3s linear infinite;
+      background: linear-gradient(90deg,
+        var(--hot-pink), var(--teal), var(--yellow), var(--hot-pink));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 700;
+    }
+
+    /* ── Floating emojis ── */
+    .floaters {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .floater {
+      position: absolute;
+      font-size: 1.6rem;
+      animation: float-up linear infinite;
+      opacity: 0;
+      user-select: none;
+    }
+
+    @keyframes float-up {
+      0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.7; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="glitter-canvas"></canvas>
+
+  <div class="floaters" id="floaters"></div>
+
+  <div class="card">
+    <span class="top-emoji">✨🌈✨</span>
+
+    <h1>A Totally Professional Message<br>From Natalie</h1>
+
+    <div class="divider">💖 🦄 💫 🌸 💖</div>
+
+    <p class="message">
+      If you are reading this, congratulations — you have been the recipient of a gif
+      sent by <em>Natalie</em> that contained a message, caption, watermark, or
+      otherwise <strong>unsolicited sentiment</strong> that she did not notice before
+      pressing send.
+    </p>
+
+    <div class="highlight-box">
+      <p>
+        It is, unfortunately, <strong>too late to unsend.</strong><br><br>
+        Please be advised that any and all expressions of affection, adoration,
+        hearts, winks, sparkles, or declarations of love contained within said gif
+        are <em>a feature of the gif itself</em> — and in no way reflect a
+        personal or romantic sentiment toward you specifically.<br><br>
+        Natalie's admiration for you exists strictly at a level that is
+        <strong>100% appropriate for coworkers</strong> and individuals
+        she holds in high <em>professional</em> regard. Nothing more.
+        Nothing less. Thank you for your understanding.
+      </p>
+    </div>
+
+    <div class="divider" style="margin-top:28px;">🌟 🎀 🌟 🎀 🌟</div>
+
+    <p class="message" style="font-size:0.95rem; opacity:0.75;">
+      You may now return to your regularly scheduled workday.<br>
+      There is nothing to see here. Professionally speaking.
+    </p>
+
+    <div class="footer">
+      <span>Natalie Bigler, Professional Person</span><br>
+      <span style="font-size:0.8rem; opacity:0.6; background:none; -webkit-text-fill-color:#a080c0;">
+        ✧ strictly collegial since day one ✧
+      </span>
+    </div>
+  </div>
+
+  <script>
+    // ── Glitter / sparkle canvas ──────────────────────────────────────────
+    const canvas = document.getElementById('glitter-canvas');
+    const ctx    = canvas.getContext('2d');
+
+    const COLORS = ['#ff2d78','#c724f5','#3b5bff','#00e5d4','#7fff00','#ffe600','#ff7a00','#ffffff'];
+
+    let W, H, particles = [];
+
+    function resize() {
+      W = canvas.width  = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function Particle() {
+      this.reset = function() {
+        this.x    = Math.random() * W;
+        this.y    = Math.random() * H;
+        this.r    = Math.random() * 3 + 1;
+        this.vx   = (Math.random() - 0.5) * 0.8;
+        this.vy   = (Math.random() - 0.5) * 0.8;
+        this.alpha= Math.random() * 0.8 + 0.2;
+        this.da   = (Math.random() - 0.5) * 0.015;
+        this.color= COLORS[Math.floor(Math.random() * COLORS.length)];
+        this.shape= Math.random() > 0.5 ? 'circle' : 'star';
+      };
+      this.reset();
+      this.y = Math.random() * H; // start spread out
+    }
+
+    for (let i = 0; i < 180; i++) particles.push(new Particle());
+
+    function drawStar(cx, cy, r, color, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle   = color;
+      ctx.shadowBlur  = 8;
+      ctx.shadowColor = color;
+      ctx.beginPath();
+      for (let i = 0; i < 5; i++) {
+        const angle = (i * 4 * Math.PI) / 5 - Math.PI / 2;
+        const x = cx + r * Math.cos(angle);
+        const y = cy + r * Math.sin(angle);
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, W, H);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha += p.da;
+        if (p.alpha <= 0.1 || p.alpha >= 1) p.da *= -1;
+        if (p.x < 0 || p.x > W || p.y < 0 || p.y > H) p.reset();
+
+        if (p.shape === 'star') {
+          drawStar(p.x, p.y, p.r * 1.6, p.color, p.alpha);
+        } else {
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle   = p.color;
+          ctx.shadowBlur  = 12;
+          ctx.shadowColor = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // ── Floating emoji ────────────────────────────────────────────────────
+    const EMOJIS   = ['✨','💖','🌈','🦄','🌸','💫','🎀','⭐','💝','🌟'];
+    const floaters = document.getElementById('floaters');
+
+    function spawnFloater() {
+      const el = document.createElement('div');
+      el.className   = 'floater';
+      el.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+      el.style.left  = Math.random() * 96 + 'vw';
+      const dur      = 7 + Math.random() * 8;
+      const delay    = Math.random() * -dur;
+      el.style.animationDuration = dur + 's';
+      el.style.animationDelay    = delay + 's';
+      el.style.fontSize = (1.2 + Math.random() * 1.4) + 'rem';
+      floaters.appendChild(el);
+      // remove after a few cycles to keep DOM tidy
+      setTimeout(() => el.remove(), (dur + Math.abs(delay)) * 1000 + 1000);
+    }
+
+    // seed initial floaters
+    for (let i = 0; i < 20; i++) spawnFloater();
+    // keep adding new ones
+    setInterval(spawnFloater, 900);
+  </script>
+</body>
+</html>
